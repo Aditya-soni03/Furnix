@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Confirmation | Furniture Store</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      background: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+
+    .confirmation-box {
+      max-width: 500px;
+      margin: 80px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .check-icon {
+      font-size: 60px;
+      color: #4CAF50;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .order-summary {
+      text-align: left;
+      margin-top: 25px;
+      background: #fafafa;
+      padding: 15px 20px;
+      border-radius: 10px;
+      border-left: 5px solid #4CAF50;
+    }
+
+    .btn-box {
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: white;
+      background: #4CAF50;
+      border-radius: 6px;
+      margin: 5px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #3e8e41;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="confirmation-box">
+    <i class="fas fa-check-circle check-icon"></i>
+
+    <h2>Payment Successful!</h2>
+    <p>Thank you for shopping with Furniture Store.</p>
+    <p>Your order has been placed successfully.</p>
+
+    <div class="order-summary">
+      <h3>🧾 Order Summary</h3>
+      <p><strong>Order ID:</strong> #FSO12345</p>
+      <p><strong>Payment Mode:</strong> UPI</p>
+      <p><strong>Total Amount:</strong>

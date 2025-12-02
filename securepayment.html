@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Payment | Furniture Store</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 30px;
+    }
+
+    .terms-box {
+      max-width: 800px;
+      background: white;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    h3 {
+      margin-top: 20px;
+      color: #333;
+    }
+
+    p, li {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    ul {
+      margin: 15px 0;
+      padding-left: 20px;
+    }
+
+    .btn-container {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .agree-btn {
+      background: #111;
+      color: white;
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .agree-btn:hover {
+      background: #333;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="terms-box">
+  <h2>Secure Payment – Terms & Conditions</h2>
+
+  <p>
+    Welcome to our secure payment page. Please read these Terms & Conditions carefully before completing your order. By proceeding with the payment, you agree to the following:
+  </p>
+
+  <h3>1. Payment Security</h3>
+  <ul>
+    <li>All payment transactions are encrypted using industry-standard SSL technology.</li>
+    <li>We do not store your card details on our server.</li>
+    <li>Your payment information is processed safely through trusted payment gateways.</li>
+  </ul>
+
+  <h3>2. Accepted Payment Methods</h3>
+  <ul>
+    <li>UPI Payments (Google Pay, PhonePe, Paytm, etc.)</li>
+    <li>Credit & Debit Cards</li>
+    <li>Cash on Delivery (COD)</li>
+  </ul>
+
+  <h3>3. Order Confirmation</h3>
+  <p>
+    Once the payment is successfully completed, you will receive:
+  </p>
+  <ul>
+    <li>Email or on-screen confirmation</li>
+    <li>Unique Order ID</li>
+    <li>Summary of your purchased items</li>
+  </ul>
+
+  <h3>4. Cancellation Policy</h3>
+  <ul>
+    <li>Orders can be cancelled within <strong>2 hours</strong> of placing the order.</li>
+    <li>Refunds (if applicable) will be processed within 5–7 business days.</li>
+  </ul>
+
+  <h3>5. COD (Cash on Delivery)</h3>
+  <ul>
+    <li>COD is available only in selected locations.</li>
+    <li>Please keep exact cash ready at the time of delivery.</li>
+  </ul>
+
+  <h3>6. Fraud Prevention</h3>
+  <ul>
+    <li>Any suspicious or unauthorized payment activity may lead to order cancellation.</li>
+    <li>Repeated failed payment attempts may temporarily block the transaction.</li>
+  </ul>
+
+  <h3>7. Contact Support</h3>
+  <p>
+    For any payment-related issues, contact our support team:
+  </p>
+  <ul>
+    <li>Email: support@furniturestore.com</li>
+    <li>Phone: +91 98765 43210</li>
+  </ul>
+
+  <div class="btn-container">
+    <button class="agree-btn" onclick="goBack()">I Agree & Continue</button>
+  </div>
+</div>
+
+<script>
+
+function goBack() {
+  if (document.referrer !== "") {
+    window.history.back();
+  } else {
+    window.location.href = "index.html";
+  }
+}
+
+</script>
+
+</body>
+</html>

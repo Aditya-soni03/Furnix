@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Placed</title>
+  <style>
+    .success-box {
+      max-width: 500px;
+      margin: 80px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .success-icon {
+      font-size: 60px;
+      color: green;
+    }
+
+    .btn-home {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: var(--primary);
+      color: #2819cb;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 30px;
+    }
+
+    h2, p { margin: 8px 0; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Order Placed</h2>
+</header>
+
+<div class="success-box">
+  <div class="success-icon">✔</div>
+  <h2>Thank You!</h2>
+  <p>Your order has been placed successfully.</p>
+
+  <h3>Your Order ID:</h3>
+  <h2 id="orderId" style="color: var(--primary);"></h2>
+
+  <a href="index.html" class="btn-home">Return to Home</a>
+
+  <p>Order ID: <strong id="orderId"></strong></p>
+<p>Name: <strong id="orderName"></strong></p>
+<p>Address: <strong id="orderAddress"></strong></p>
+<p>Total Amount: <strong id="orderTotal"></strong></p>
+
+  
+</div>
+
+<script>
+  // Generate unique order ID
+  const id = "ORD" + Math.floor(100000 + Math.random() * 900000);
+  document.getElementById("orderId").innerText = id;
+
+  // Clear the cart after order
+  function proceedToCheckout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    // save total for checkout page
+    localStorage.setItem("checkoutTotal", total);
+
+    // clear the cart NOW
+    localStorage.removeItem("cart");
+
+    // redirect to checkout
+    // window.location.href = ".html";
+  }
+</script>
+
+</body>
+</html>

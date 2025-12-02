@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bedroom Furniture</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    /* .header {
+        background: #9f75a3;
+        color: white;
+        padding: 35px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+    } */
+
+    .filter-box {
+        background: #fff;
+        padding: 12px 20px;
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+        border-bottom: 1px solid #ccc;
+    }
+
+    select, input {
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #999;
+    }
+
+    .btn {
+        background:#9f75a3;
+        color: white;
+        padding: 10px 14px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: #000;
+    }
+
+    .product-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 2px 7px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        /* object-fit: cover; */
+        border-radius: 8px;
+        background-size: cover;
+        display: flex;
+    
+        
+    }
+
+    .card h3 {
+        margin: 10px 0 4px;
+    }
+
+    .card p {
+        margin: 6px 0;
+        color: #444;
+    }
+
+
+    /* NAVBAR */
+.navbar {
+    background: #9f75a3;
+    padding: 15px 25px;
+    color: white;
+    display: flex;
+    font-size: bold;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+        color: white;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+        align-items: center;
+        
+}
+
+.navbar .nav-right a {
+    margin-left: 20px;
+    color: #ddd;
+    font-size: 15px;
+    text-decoration: none;
+    font-size: bold;
+}
+
+.navbar .nav-right a:hover {
+    color: #000;
+}
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-left">
+      <a href="#" class="logo">Bedroom Furniture</a>
+  </div>
+
+  <div class="nav-right">
+      <a href="index.html">Home</a>
+      <a href="cart.html"><i class="fa fa-shopping-cart"></i> Cart</a>
+  </div>
+</nav>
+
+
+<!-- FILTERS -->
+<div class="filter-box">
+    <select id="typeFilter">
+        <option value="all">All Items</option>
+        <option value="King Size ">Beds</option>
+        <option value=" Wardrobe">Wardrobe</option>
+        <option value="nightstand">Nightstand</option>
+        <option value="dresser">Dresser</option>
+    </select>
+
+    <input type="number" id="min" placeholder="Min Price">
+    <input type="number" id="max" placeholder="Max Price">
+
+    <button class="btn" onclick="applyFilter()">Filter</button>
+</div>
+
+<!-- PRODUCT GRID -->
+
+    <div class="product-container" id="bedProducts"></div>
+
+    
+  <footer style="background:rgba(0,0,0,0.6); color:#eee; padding:40px 20px; font-family: Arial, sans-serif;">
+  <div style="max-width:1200px; margin: 0 auto; display:flex; flex-wrap:wrap; gap:30px; justify-content: space-between;">
+    
+    <!-- About -->
+    <div style="flex: 1 1 250px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">About Furniture Store</h3>
+      <p style="line-height:1.6; font-size: 14px; color:#ccc;">
+        We offer quality furniture designed for comfort and style. Enhance your bedroom with our exclusive collection of beds, wardrobes, and more.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Quick Links</h3>
+      <ul style="list-style:none; padding:0; font-size:14px; color:#ccc; ">
+        <li>
+            <a href="index.html" style="color:#ccc; text-decoration:none;">Home</a>
+        
+        </li>
+        <li><a href="bedroom.html" style="color:#ccc; text-decoration:none;">Bedroom</a></li>
+        <li><a href="living-room.html" style="color:#ccc; text-decoration:none;">Living Room</a></li>
+        <li><a href="cart.html" style="color:#ccc; text-decoration:none;">Cart</a></li>
+        <li><a href="checkout.html" style="color:#ccc; text-decoration:none;">Checkout</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div style="flex: 1 1 220px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Contact Us</h3>
+      <p style="font-size: 14px; color:#ccc; line-height: 1.5;">
+        📍 123 Furniture St., Cityville<br />
+        📞 +91 98765 43210<br />
+        ✉️ support@furniturestore.com
+      </p>
+    </div>
+
+    <!-- Social Media -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Follow Us</h3>
+      <div style="font-size: 20px; color:#ccc; display: flex; gap: 10px;">
+        <a href="https://www.facebook.com" style="color:#ccc; text-decoration:none;" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://x.com" style="color:#ccc; text-decoration:none;" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com" style="color:#ccc; text-decoration:none;" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.pinterest.com" style="color:#ccc; text-decoration:none;" aria-label="pinterest">
+          <i class="fa-brands fa-pinterest-p"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top: 30px; font-size: 14px; color:#ccc;">
+    &copy; 2025 Furniture Store. All rights reserved.
+  </div>
+</footer>
+
+
+<script>
+// PRODUCT DATA
+const products = [
+    { id: 1, name: "King Size Bed", price: 12000, type: "bed", img:"images/king-size bed.jpg" },
+    { id: 2, name: "Modern Wardrobe", price: 8000, type: "wardrobe", img:"images/Sliding Doors.jpg" },
+    { id: 3, name: "Wooden Nightstand", price: 1800, type: "nightstand", img: "images/Bedside Table.jpg" },
+    { id: 4, name: "Premium Dresser", price: 5000, type: "dresser", img: "images/Drawer.jpg" },
+    { id: 5, name: "Queen Size Bed", price: 9500, type: "bed", img: "images/Queen.jpg" }
+    
+];
+
+function displayProducts(list) {
+    const box = document.getElementById("bedProducts");
+    box.innerHTML = "";
+
+    list.forEach(p => {
+        box.innerHTML += `
+            <div class="card">
+                <img src="${p.img}" alt="">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+        `;
+    });
+}
+
+function applyFilter() {
+    const type = document.getElementById("typeFilter").value;
+    const min = document.getElementById("min").value;
+    const max = document.getElementById("max").value;
+
+    const filtered = products.filter(p => {
+        return (type === "all" || p.type === type) &&
+               (min === "" || p.price >= Number(min)) &&
+               (max === "" || p.price <= Number(max));
+    });
+
+    displayProducts(filtered);
+}
+
+function addToCart(id) {
+    const item = products.find(p => p.id === id);
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(item);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(item.name + " added to cart!");
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>

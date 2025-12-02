@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Logging Out...</title>
+  <style>
+    .logout-box {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Logout</h2>
+</header>
+
+<div class="logout-box">
+  <h3>Logging you out...</h3>
+  <p>Please wait.</p>
+</div>
+
+<script>
+  // Clear admin session
+  localStorage.removeItem("admin");
+
+  // redirect after 1 second
+  setTimeout(() => {
+    window.location.href = "login.html";
+  }, 1000);
+</script>
+
+</body>
+</html>

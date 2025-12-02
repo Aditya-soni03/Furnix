@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-width="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Information</title>
+    <style>
+        /* SHIPPING PAGE */
+
+.shipping-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.shipping-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.shipping-form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.1);
+}
+
+.shipping-form label {
+    display: block;
+    margin-top: 12px;
+    color: #333;
+}
+
+.shipping-form input,
+.shipping-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.shipping-form input:focus,
+.shipping-form textarea:focus {
+    border-color: #4CAF50;
+}
+
+.btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">Shipping Info</h1>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="myaccount.html" class="nav-link">My Account</a>
+    </nav>
+
+    <div class="shipping-container">
+        <h2>Shipping Information</h2>
+
+        <form class="shipping-form" id="shippingForm">
+            
+            <label>Full Name</label>
+            <input type="text" id="fullname" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Address</label>
+            <textarea id="address" rows="3" required></textarea>
+
+            <label>City</label>
+            <input type="text" id="city" required>
+
+            <label>State</label>
+            <input type="text" id="state" required>
+
+            <label>Pincode</label>
+            <input type="number" id="pincode" required>
+
+            <button type="submit" class="btn">Save Shipping Info</button>
+
+        </form>
+    </div>
+
+    <script>
+        // Store shipping info in localStorage
+        const form = document.getElementById("shippingForm");
+        form.addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const shippingData = {
+                fullname: document.getElementById("fullname").value,
+                phone: document.getElementById("phone").value,
+                email: document.getElementById("email").value,
+                address: document.getElementById("address").value,
+                city: document.getElementById("city").value,
+                state: document.getElementById("state").value,
+                pincode: document.getElementById("pincode").value
+            };
+
+            localStorage.setItem("shippingInfo", JSON.stringify(shippingData));
+            alert("Shipping Information Saved!");
+        });
+    </script>
+
+</body>
+</html>

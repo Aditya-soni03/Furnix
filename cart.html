@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body { font-family: Arial; background: #f8f8f8; margin: 0; }
+
+header {
+    background: #111;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.back-btn { color: white; text-decoration: none; }
+
+#cartItems {
+    padding: 20px;
+}
+
+.cart-card {
+    background: white;
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+.cart-card img {
+    width: 120px;
+    border-radius: 10px;
+}
+
+.remove-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.checkout-btn {
+    background: #111;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.btn-box {
+    padding: 20px;
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Your Cart</h1>
+    <a href="index.html" class="back-btn">⬅ Back to Products</a>
+</header>
+
+<div id="cartItems"></div>
+
+<h2 id="totalPrice"></h2>
+
+<div class="btn-box">
+    <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+</div>
+<footer style="background:rgba(0,0,0,0.6); color:#eee; padding:40px 20px; font-family: Arial, sans-serif;">
+  <div style="max-width:1200px; margin: 0 auto; display:flex; flex-wrap:wrap; gap:30px; justify-content: space-between;">
+    
+    <!-- About -->
+    <div style="flex: 1 1 250px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">About Furniture Store</h3>
+      <p style="line-height:1.6; font-size: 14px; color:#ccc;">
+        We offer quality furniture designed for comfort and style. Enhance your bedroom with our exclusive collection of beds, wardrobes, and more.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Quick Links</h3>
+      <ul style="list-style:none; padding:0; font-size:14px; color:#ccc; ">
+        <li>
+            <a href="index.html" style="color:#ccc; text-decoration:none;">Home</a>
+        
+        </li>
+        <li><a href="bedroom.html" style="color:#ccc; text-decoration:none;">Bedroom</a></li>
+        <li><a href="living-room.html" style="color:#ccc; text-decoration:none;">Living Room</a></li>
+        <li><a href="cart.html" style="color:#ccc; text-decoration:none;">Cart</a></li>
+        <li><a href="checkout.html" style="color:#ccc; text-decoration:none;">Checkout</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div style="flex: 1 1 220px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Contact Us</h3>
+      <p style="font-size: 14px; color:#ccc; line-height: 1.5;">
+        📍 123 Furniture St., Cityville<br />
+        📞 +91 98765 43210<br />
+        ✉️ support@furniturestore.com
+      </p>
+    </div>
+
+    <!-- Social Media -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Follow Us</h3>
+      <div style="font-size: 20px; color:#ccc; display: flex; gap: 10px;">
+        <a href="https://www.facebook.com" style="color:#ccc; text-decoration:none;" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://x.com" style="color:#ccc; text-decoration:none;" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com" style="color:#ccc; text-decoration:none;" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.pinterest.com" style="color:#ccc; text-decoration:none;" aria-label="pinterest">
+          <i class="fa-brands fa-pinterest-p"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top: 30px; font-size: 14px; color:#ccc;">
+    &copy; 2025 Furniture Store. All rights reserved.
+  </div>
+</footer>
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let box = document.getElementById("cartItems");
+let total = 0;
+
+cart.forEach((item, index) => {
+    total += item.price;
+
+    box.innerHTML += `
+        <div class="cart-card">
+            <img src="${item.img}">
+            <div>
+                <h3>${item.name}</h3>
+                <p>₹${item.price}</p>
+                <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+            </div>
+        </div>
+    `;
+});
+
+document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+
+// function saveCart(cart) {
+//     localStorage.setItem("cart", JSON.stringify(cart));
+// }
+
+
+
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+    
+}
+
+</script>
+</body>
+</html>

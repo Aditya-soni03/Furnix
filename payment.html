@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment | Furniture Store</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .payment-box {
+      width: 420px;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h2, h3 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #222;
+    }
+
+    label {
+      font-weight: bold;
+      margin: 8px 0 4px;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 14px;
+      background: #111;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .pay-btn:hover {
+      background: #333;
+    }
+
+    .error { color: red; font-size: 14px; }
+
+    .method-box { margin-bottom: 20px; }
+  </style>
+</head>
+
+<body>
+
+<div class="payment-box">
+  <h2>Choose Payment Method</h2>
+
+  <!-- Payment Method Dropdown -->
+  <label>Payment Method</label>
+  <select id="paymentMethod">
+    <option value="">-- Select Payment Method --</option>
+    <option value="upi">UPI</option>
+    <option value="credit">Credit Card</option>
+    <option value="debit">Debit Card</option>
+    <option value="cod">Cash on Delivery (COD)</option>
+  </select>
+
+  <div id="formContainer"></div>
+
+  <button class="pay-btn" id="payNowBtn">Proceed to Pay</button>
+
+  <p id="message" style="text-align:center; margin-top:15px; font-weight:bold;"></p>
+</div>
+
+<script>
+const paymentMethod = document.getElementById("paymentMethod");
+const formContainer = document.getElementById("formContainer");
+const message = document.getElementById("message");
+
+// Load total price from cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+// PAYMENT FORMS HTML
+const forms = {
+  upi: `
+    <h3>UPI Payment</h3>
+    <label>UPI ID</label>
+    <input type="text" id="upiId" placeholder="example@bank">
+  `,
+  credit: `
+    <h3>Credit Card</h3>
+    <label>Card Number</label>
+    <input type="text" id="cardNumber" maxlength="16" placeholder="1234 5678 9012 3456">
+
+    <label>Expiry Date</label>
+    <input type="text" id="expiry" placeholder="MM/YY">
+
+    <label>CVV</label>
+    <input type="password" id="cvv" maxlength="3" placeholder="123">
+  `,
+  debit: `
+    <h3>Debit Card</h3>
+    <label>Card Number</label>
+    <input type="text" id="cardNumber" maxlength="16" placeholder="1234 5678 9012 3456">
+
+    <label>Expiry Date</label>
+    <input type="text" id="expiry" placeholder="MM/YY">
+
+    <label>CVV</label>
+    <input type="password" id="cvv" maxlength="3" placeholder="123">
+  `,
+  cod: `
+    <h3>Cash on Delivery</h3>
+    <p>No extra details required. Pay at the time of delivery.</p>
+  `
+};
+
+// Show form based on selection
+paymentMethod.addEventListener("change", () => {
+  formContainer.innerHTML = forms[paymentMethod.value] || "";
+  message.textContent = "";
+});
+
+// PAYMENT PROCESS
+document.getElementById("payNowBtn").addEventListener("click", () => {
+  let method = paymentMethod.value;
+  message.style.color = "red";
+
+  if (!method) {
+    message.textContent = "Please select a payment method.";
+    return;
+  }
+
+  // Validation by method
+  let valid = true;
+
+  if (method === "upi") {
+    let upi = document.getElementById("upiId").value.trim();
+    if (!upi.match(/^[\w.-]+@[\w]+$/)) {
+      message.textContent = "Enter a valid UPI ID.";
+      valid = false;
+    }
+  }
+
+  if (method === "credit" || method === "debit") {
+    let card = document.getElementById("cardNumber").value.trim();
+    let cvv = document.getElementById("cvv").value.trim();
+
+    if (card.length !== 16) {
+      message.textContent = "Enter a valid 16-digit card number.";
+      valid = false;
+    }
+    if (cvv.length !== 3) {
+      message.textContent = "Enter a valid CVV.";
+      valid = false;
+    }
+  }
+
+  if (!valid) return;
+
+  // If valid → Save Order
+  const order = {
+    orderId: "ORD" + Math.floor(Math.random() * 90000 + 10000),
+    items: cart,
+    total: total,
+    paymentMethod: method.toUpperCase(),
+    date: new Date().toLocaleString()
+  };
+
+  let orderDB = JSON.parse(localStorage.getItem("orderDB")) || [];
+  orderDB.push(order);
+  localStorage.setItem("orderDB", JSON.stringify(order));
+
+  // Clear cart
+  localStorage.removeItem("cart");
+
+  // Redirect
+  localStorage.setItem("lastOrderId", order.orderId);
+  window.location.href = "order-confirmation.html";
+});
+</script>
+
+</body>
+</html>

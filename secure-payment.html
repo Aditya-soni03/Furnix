@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Payment</title>
+
+    <style>
+/* ---------------- GLOBAL STYLE ---------------- */
+body { 
+    font-family: 'Poppins', Arial, sans-serif;
+    background:#f0f2f5; 
+    margin:0;
+    padding:0;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+    background:#111;
+    color:white;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin:0;
+    font-size:22px;
+}
+
+.back-btn {
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:0.3s;
+}
+.back-btn:hover { opacity:0.7; }
+
+/* ---------------- PAYMENT BOX ---------------- */
+.payment-box {
+    width:90%;
+    max-width:650px;
+    background:white;
+    margin:40px auto;
+    padding:30px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+    animation: fadeUp .5s ease;
+}
+
+h2 {
+    margin-bottom:20px;
+    font-size:22px;
+    color:#1a1a1a;
+}
+
+/* ---------------- PAYMENT METHODS ---------------- */
+.method {
+    border:1.8px solid #ddd;
+    padding:15px;
+    border-radius:12px;
+    margin:14px 0;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:white;
+    transition:0.3s;
+   
+    
+}
+
+.method:hover {
+    border-color:#111;
+    background:#f8f8f8;
+}
+
+.method input[type="radio"] {
+    transform:scale(1.3);
+}
+
+/* ---------------- INPUT FIELDS ---------------- */
+#extraFields {
+    margin-top:20px;
+    animation: fadeIn .4s ease;
+}
+
+input, select {
+   width: 100%;
+   padding: 12px;
+    border-radius:8px;
+    margin-top:4px;
+    border:1.5px solid #ccc;
+    font-size:15px;
+    transition:0.3s; 
+    margin-right: 10px;
+    
+}
+
+input:focus, select:focus {
+    border-color:#111;
+    outline:none;
+    box-shadow:0 0 5px rgba(0,0,0,0.2);
+}
+
+/* ---------------- PAY BUTTON ---------------- */
+.pay-btn {
+    background:#111;
+    color:white;
+    padding:15px;
+    display:block;
+    text-align:center;
+    border-radius:10px;
+    margin-top:25px;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.pay-btn:hover { background:#333; }
+
+.disabled-btn {
+    background:gray !important;
+    pointer-events:none;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    background:#111;
+    color:#ccc;
+    padding:22px;
+    text-align:center;
+    margin-top:50px;
+    font-size:14px;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(5px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Secure Payment</h1>
+    <a href="checkout.html" class="back-btn">⬅ Back</a>
+</header>
+
+<div class="payment-box">
+
+    <h2>Select Payment Method</h2>
+
+    <label class="method">
+        <input type="radio" name="payment" value="upi" onclick="showFields('upi')">
+        <span>UPI (GPay, PhonePe, Paytm)</span>
+    </label>
+
+    <label class="method">
+        <input type="radio" name="payment" value="debit" onclick="showFields('debit')">
+        <span>Debit Card</span>
+    </label>
+
+    <label class="method">
+        <input type="radio" name="payment" value="credit" onclick="showFields('credit')">
+        <span>Credit Card</span>
+    </label>
+
+    <label class="method">
+        <input type="radio" name="payment" value="netbank" onclick="showFields('netbank')">
+        <span>Net Banking</span>
+    </label>
+
+    <label class="method">
+        <input type="radio" name="payment" value="cod" onclick="showFields('cod')">
+        <span>Cash on Delivery (COD)</span>
+    </label>
+
+    <!-- Dynamic Fields -->
+    <div id="extraFields"></div>
+
+    <p style="margin-top:20px;">
+        <input type="checkbox" id="agree" onclick="validateTnC()">
+        I agree to the <a href="#" style="color:#111;text-decoration:underline;">Terms & Conditions</a>
+    </p>
+
+    <a id="payBtn" class="pay-btn disabled-btn" onclick="proceedPay()">Pay Securely</a>
+</div>
+
+<footer>
+    © 2025 Furniture Store — Secure Payment Guaranteed 🔒
+</footer>
+
+<script>
+let total = 0;
+
+// Get total from cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart.forEach(item => total += item.price);
+
+// Dynamic Payment Fields
+function showFields(type) {
+    let box = document.getElementById("extraFields");
+
+    if(type === "upi") {
+        box.innerHTML = `
+            <label>Enter UPI ID</label>
+            <input type="text" placeholder="example@upi">
+        `;
+    }
+
+    if(type === "debit" || type === "credit") {
+        box.innerHTML = `
+            <label>Card Number</label>
+            <input type="text" maxlength="16" placeholder="Enter 16-digit card number">
+
+            <label>Expiry Date</label>
+            <input type="month">
+
+            <label>CVV</label>
+            <input type="password" maxlength="3" placeholder="123">
+        `;
+    }
+
+    if(type === "netbank") {
+        box.innerHTML = `
+            <label>Select Bank</label>
+            <select>
+                <option>SBI</option>
+                <option>HDFC</option>
+                <option>ICICI</option>
+                <option>Axis Bank</option>
+                <option>Punjab National Bank</option>
+            </select>
+        `;
+    }
+
+    if(type === "cod") {
+        box.innerHTML = `
+            <p style="color:green;font-weight:bold;">Cash on Delivery available ✔</p>
+        `;
+    }
+}
+
+// Enable/Disable Pay button
+function validateTnC() {
+    let btn = document.getElementById("payBtn");
+    let agree = document.getElementById("agree").checked;
+
+    if(agree) btn.classList.remove("disabled-btn");
+    else btn.classList.add("disabled-btn");
+}
+
+// Final Redirect
+function proceedPay() {
+    if(!document.querySelector('input[name="payment"]:checked')) {
+        alert("Select a payment method!");
+        return;
+    }
+
+    if(!document.getElementById("agree").checked) {
+        alert("Please accept Terms & Conditions.");
+        return;
+    }
+
+    window.location.href = "placeorder.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products – Furniture Store</title>
+
+<style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f7f7f7; }
+
+    .header {
+        background: #3b3b98;
+        padding: 15px;
+        color: white;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .filter-box {
+        background: white;
+        padding: 15px;
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #ddd;
+    }
+
+    select, input[type="number"] {
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #aaa;
+        font-size: 15px;
+    }
+
+    .product-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        padding: 15px;
+        text-align: center;
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    .card h3 { margin: 10px 0 5px; }
+    .card p { margin: 5px 0; color: gray; }
+
+    .btn {
+        margin-top: 10px;
+        padding: 10px 15px;
+        background: #3b3b98;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .btn:hover { background: #2c2c80; }
+</style>
+</head>
+<body>
+
+<div class="header">All Products</div>
+
+<!-- FILTER SECTION -->
+<div class="filter-box">
+    <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="chair">Chair</option>
+        <option value="sofa">Sofa</option>
+        <option value="table">Table</option>
+        <option value="bed">Bed</option>
+    </select>
+
+    <input type="number" id="minPrice" placeholder="Min Price">
+    <input type="number" id="maxPrice" placeholder="Max Price">
+
+    <button class="btn" onclick="applyFilter()">Filter</button>
+</div>
+
+<!-- PRODUCT LIST -->
+<div class="product-container" id="productList"></div>
+
+<script>
+let products = [
+    { id:1, name:"Luxury Chair", price:1500, category:"chair", img:"https://i.imgur.com/qj5FQ1P.jpeg" },
+    { id:2, name:"Soft Sofa", price:5000, category:"sofa", img:"https://i.imgur.com/cpQ5WcZ.jpeg" },
+    { id:3, name:"Modern Table", price:2500, category:"table", img:"https://i.imgur.com/OZC1mWy.jpeg" },
+    { id:4, name:"King Size Bed", price:7000, category:"bed", img:"https://i.imgur.com/F8fUQpL.jpeg" },
+    { id:5, name:"Wooden Chair", price:1200, category:"chair", img:"https://i.imgur.com/AuP8ZQ9.jpeg" },
+];
+
+function showProducts(list) {
+    const container = document.getElementById("productList");
+    container.innerHTML = "";
+
+    list.forEach(p => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="${p.img}" alt="">
+                <h3>${p.name}</h3>
+                <p>₹${p.price}</p>
+                <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+        `;
+    });
+}
+
+function applyFilter() {
+    let cat = document.getElementById("categoryFilter").value;
+    let min = document.getElementById("minPrice").value;
+    let max = document.getElementById("maxPrice").value;
+
+    let filtered = products.filter(p => {
+        return (cat === "all" || p.category === cat) &&
+               (min === "" || p.price >= Number(min)) &&
+               (max === "" || p.price <= Number(max));
+    });
+
+    showProducts(filtered);
+}
+
+function addToCart(id) {
+    let prod = products.find(p => p.id === id);
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push(prod);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(prod.name + " added to cart!");
+}
+
+showProducts(products);
+</script>
+
+</body>
+</html>

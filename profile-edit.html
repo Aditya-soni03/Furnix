@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-width="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        .profile-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .profile-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-form label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .profile-form input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .profile-form button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .profile-form button:hover {
+            background: #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">Edit Profile</h1>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="myaccount.html" class="nav-link">My Account</a>
+    </nav>
+
+    <div class="profile-container">
+        <h2>Edit Your Profile</h2>
+
+        <form class="profile-form" id="profileForm">
+
+            <label>Full Name</label>
+            <input type="text" id="fullname" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" required>
+
+            <label>Address</label>
+            <input type="text" id="address" required>
+
+            <button type="submit">Save Changes</button>
+        </form>
+    </div>
+
+    <script>
+        // Load existing user info
+        const existingData = JSON.parse(localStorage.getItem("profileInfo"));
+
+        if (existingData) {
+            document.getElementById("fullname").value = existingData.fullname || "";
+            document.getElementById("email").value = existingData.email || "";
+            document.getElementById("phone").value = existingData.phone || "";
+            document.getElementById("address").value = existingData.address || "";
+        }
+
+        // Save updated info
+        document.getElementById("profileForm").addEventListener("submit", function(e){
+            e.preventDefault();
+
+            const updatedInfo = {
+                fullname: document.getElementById("fullname").value,
+                email: document.getElementById("email").value,
+                phone: document.getElementById("phone").value,
+                address: document.getElementById("address").value
+            };
+
+            localStorage.setItem("profileInfo", JSON.stringify(updatedInfo));
+
+            alert("Profile Updated Successfully!");
+            window.location.href = "myaccount.html";
+        });
+    </script>
+
+</body>
+</html>

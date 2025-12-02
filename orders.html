@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Orders</title>
+  <style>
+    .orders-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2d5c92;
+    }
+    .order {
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .order:last-child {
+      border-bottom: none;
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #be2e2e;
+      gap: 50px;
+    }
+    .order-items {
+      margin-left: 15px;
+      color: #555;
+    }
+    .no-orders {
+      text-align: center;
+      color: #888;
+      margin-top: 40px;
+      font-style: italic;
+    }
+    .nav-link{
+      gap: 30px;
+      justify-content: space-evenly;
+      
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <h1 class="logo">My Orders</h1>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="myaccount.html" class="nav-link">My Account</a>
+    <a href="cart.html" class="nav-link">Cart</a>
+  </nav>
+
+  <div class="orders-container">
+    <h2>Order History</h2>
+    <div id="ordersList"></div>
+  </div>
+
+  <script>
+    // Sample orders data (replace with real data or fetch from storage)
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+    const ordersList = document.getElementById('ordersList');
+
+    if (orders.length === 0) {
+      ordersList.innerHTML = '<p class="no-orders">You have not placed any orders yet.</p>';
+    } else {
+      orders.forEach(order => {
+        const orderDiv = document.createElement('div');
+        orderDiv.classList.add('order');
+
+        orderDiv.innerHTML = `
+          <div class="order-header">
+            <span>Order ID: ${order.id}</span>
+            <span>Status: ${order.status}</span>
+            <span>Date: ${new Date(order.date).toLocaleDateString()}</span>
+          </div>
+          <div class="order-items">
+            <strong>Items:</strong>
+            <ul>
+              ${order.items.map(item => `<li>${item.name} (Qty: ${item.quantity})</li>`).join('')}
+            </ul>
+            <strong>Total Price:</strong> $${order.total.toFixed(2)}
+          </div>
+        `;
+
+        ordersList.appendChild(orderDiv);
+      });
+    }
+  </script>
+</body>
+</html>

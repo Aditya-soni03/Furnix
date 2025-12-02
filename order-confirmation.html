@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order Confirmation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 100px 20px;
+      background: #f4f4f4;
+      color: #222;
+    }
+    h1 {
+      color: #27ae60;
+    }
+    p {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 25px;
+      background: #222;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+    a:hover {
+      background: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>Thank you for your purchase!</h1>
+  <p>Your order has been successfully placed.</p>
+  <a href="index.html">Back to Home</a>
+  <script>
+    
+        //       let orderId = localStorage.getItem("lastOrderId");
+        //      let orders = JSON.parse(localStorage.getItem("orderDB")) || [];
+        //    let order = orders.find(o => o.orderId === orderId);
+
+        //   document.getElementById("orderId").innerText = order.orderId;
+        //   document.getElementById("orderName").innerText = order.name;
+        //  document.getElementById("orderAddress").innerText = order.address;
+        // document.getElementById("orderTotal").innerText = order.total;
+
+        
+let orderId = localStorage.getItem("lastOrderId");
+let orderDB = JSON.parse(localStorage.getItem("orderDB")) || [];
+
+let order = orderDB.find(o => o.orderId === orderId);
+
+if (!order) {
+    document.getElementById("orderBox").innerHTML =
+        "<h2>Order Not Found</h2>";
+} else {
+    document.getElementById("orderId").textContent = order.orderId;
+    document.getElementById("orderTotal").textContent = "₹" + order.total;
+    document.getElementById("orderMethod").textContent = order.paymentMethod;
+    document.getElementById("orderDate").textContent = order.date;
+
+    let list = "";
+    order.items.forEach(item => {
+        list += `<li>${item.name} - ₹${item.price}</li>`;
+    });
+    document.getElementById("orderItems").innerHTML = list;
+    // localStorage.removeItem("cart");
+}
+
+
+</script>
+
+  
+</body>
+</html>

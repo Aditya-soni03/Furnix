@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Collections - Furniture Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      background: #f4f6fa;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    nav.navbar {
+      background: #2d5c92;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    nav.navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+    nav.navbar a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+    nav.navbar a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      color: #2d5c92;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+      gap: 25px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.3s ease;
+    }
+    .card:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 160px;
+      /* object-fit: cover; */
+      margin-bottom: 15px;
+      background-size: cover;
+    }
+    .card h3 {
+      margin: 0 0 8px 0;
+      color: #333;
+      font-size: 20px;
+    }
+    .card p {
+      flex-grow: 1;
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .price {
+      font-weight: bold;
+      color: #4CAF50;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      background: #2d5c92;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">Furniture Store</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="cart.html">Cart</a>
+  </div>
+</nav>
+
+<div class="container">
+  <h1>All Collections</h1>
+  <div class="grid" id="productsGrid">
+    <!-- Products will be injected here by JS -->
+  </div>
+</div>
+
+<footer style="background:rgba(0,0,0,0.6); color:#eee; padding:40px 20px; font-family: Arial, sans-serif;">
+  <div style="max-width:1200px; margin: 0 auto; display:flex; flex-wrap:wrap; gap:30px; justify-content: space-between;">
+    
+    <!-- About -->
+    <div style="flex: 1 1 250px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">About Furniture Store</h3>
+      <p style="line-height:1.6; font-size: 14px; color:#ccc;">
+        We offer quality furniture designed for comfort and style. Enhance your bedroom with our exclusive collection of beds, wardrobes, and more.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Quick Links</h3>
+      <ul style="list-style:none; padding:0; font-size:14px; color:#ccc; ">
+        <li>
+            <a href="index.html" style="color:#ccc; text-decoration:none;">Home</a>
+        
+        </li>
+        <li><a href="bedroom.html" style="color:#ccc; text-decoration:none;">Bedroom</a></li>
+        <li><a href="living-room.html" style="color:#ccc; text-decoration:none;">Living Room</a></li>
+        <li><a href="cart.html" style="color:#ccc; text-decoration:none;">Cart</a></li>
+        <li><a href="checkout.html" style="color:#ccc; text-decoration:none;">Checkout</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div style="flex: 1 1 220px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Contact Us</h3>
+      <p style="font-size: 14px; color:#ccc; line-height: 1.5;">
+        📍 123 Furniture St., Cityville<br />
+        📞 +91 98765 43210<br />
+        ✉️ support@furniturestore.com
+      </p>
+    </div>
+
+    <!-- Social Media -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Follow Us</h3>
+      <div style="font-size: 20px; color:#ccc; display: flex; gap: 10px;">
+        <a href="https://www.facebook.com" style="color:#ccc; text-decoration:none;" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://x.com" style="color:#ccc; text-decoration:none;" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com" style="color:#ccc; text-decoration:none;" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.pinterest.com" style="color:#ccc; text-decoration:none;" aria-label="pinterest">
+          <i class="fa-brands fa-pinterest-p"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top: 30px; font-size: 14px; color:#ccc;">
+    &copy; 2025 Furniture Store. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Sample products data — replace or extend as needed
+  const products = [
+    {
+      id: 1,
+      name: "Modern Chair",
+      price: 2000,
+      description: "Comfortable modern chair perfect for any room.",
+      image: "images/Classic Wooden Chair.jpg",
+    },
+    {
+      id: 2,
+      name: "Cozy Sofa",
+      price: 3500,
+      description: "Soft and stylish sofa to relax after a long day.",
+      image: "images/king-size sofa.png",
+    },
+    {
+      id: 3,
+      name: "Wooden Table",
+      price: 3000,
+      description: "Durable wooden table, perfect for dining or work.",
+      image: "images/Dressing table.jpg"
+    },
+    {
+      id: 4,
+      name: "King Size Bed",
+      price: 23000,
+      description: "Durable wooden bed, perfect for rest.",
+      image: "images/king-size bed.jpg"
+    },
+    // {
+    //   id: 5,
+    //   name: "Wooden Almirah",
+    //   price: 13000,
+    //   description: "Durable wooden almiragh, perfect for clothes.",
+    //   image: "images/almirah1.jpg"
+    // },
+    // Add more products here
+  ];
+
+  const productsGrid = document.getElementById("productsGrid");
+
+  function addToCart(id) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({...product, quantity: 1});
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(product.name + " added to cart!");
+  }
+
+  function renderProducts() {
+    productsGrid.innerHTML = "";
+    products.forEach(product => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}" />
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <div class="price">₹${product.price.toFixed()}</div>
+        <button class="btn" onclick="addToCart(${product.id})">Add to Cart</button>
+      `;
+      productsGrid.appendChild(card);
+    });
+  }
+
+  renderProducts();
+</script>
+
+</body>
+</html>

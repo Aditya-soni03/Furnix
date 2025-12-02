@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- <link rel="stylesheet" href="css/styles.css"> -->
+  <style>
+    .admin-box {
+      max-width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Admin Panel</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="logout.html">Logout</a>
+  </nav>
+</header>
+
+<div class="admin-box">
+  <h3>Add Product</h3>
+
+  <input id="pname" type="text" placeholder="Product Name">
+  <input id="pprice" type="number" placeholder="Price">
+  <input id="pimg" type="text" placeholder="Image Path (images/sofa.jpg)">
+
+  <button onclick="addProduct()" class="btn">Add Product</button>
+</div>
+
+<script>
+// if (!localStorage.getItem("admin")) {
+//   alert("Login first!");
+//   window.location.href = "login.html";
+// }
+
+function addProduct() {
+  let name = document.getElementById("pname").value;
+  let price = document.getElementById("pprice").value;
+  let img = document.getElementById("pimg").value;
+
+  let products = JSON.parse(localStorage.getItem("products") || "[]");
+
+  products.push({ name, price, img });
+  localStorage.setItem("products", JSON.stringify(products));
+
+  alert("Product Added!");
+}
+</script>
+
+</body>
+</html>

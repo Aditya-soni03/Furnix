@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Filter Products</title>
+    <style>
+        .filter-box {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+        }
+
+        .apply-btn {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .results {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        .result-card {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .result-card img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .result-card h3 {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <a href="category.html" class="back-btn">⬅ Back</a>
+        <h1>Filter Products</h1>
+    </div>
+
+    <div class="filter-box">
+
+        <label>Category</label>
+        <select id="category">
+            <option value="">Any</option>
+            <option value="chair">Chair</option>
+            <option value="sofa">Sofa</option>
+            <option value="table">Table</option>
+            <option value="bed">Bed</option>
+            <option value="wardrobe">Wardrobe</option>
+            <option value="bookshelf">Bookshelf</option>
+        </select>
+
+        <label>Price Range</label>
+        <input type="number" id="min" placeholder="Min Price">
+        <input type="number" id="max" placeholder="Max Price">
+
+        <label>Material</label>
+        <select id="material">
+            <option value="">Any</option>
+            <option value="wood">Wood</option>
+            <option value="metal">Metal</option>
+            <option value="plastic">Plastic</option>
+            <option value="fabric">Fabric</option>
+            <option value="leather">Leather</option>
+        </select>
+
+        <button class="btn apply-btn" onclick="applyFilters()">Apply Filters</button>
+    </div>
+
+    <h2 style="text-align:center; margin-top: 30px;">Results</h2>
+
+    <div class="results" id="results"></div>
+
+    <footer style="background:rgba(0,0,0,0.6); color:#eee; padding:40px 20px; font-family: Arial, sans-serif;">
+  <div style="max-width:1200px; margin: 0 auto; display:flex; flex-wrap:wrap; gap:30px; justify-content: space-between;">
+    
+    <!-- About -->
+    <div style="flex: 1 1 250px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">About Furniture Store</h3>
+      <p style="line-height:1.6; font-size: 14px; color:#ccc;">
+        We offer quality furniture designed for comfort and style. Enhance your bedroom with our exclusive collection of beds, wardrobes, and more.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Quick Links</h3>
+      <ul style="list-style:none; padding:0; font-size:14px; color:#ccc; ">
+        <li>
+            <a href="index.html" style="color:#ccc; text-decoration:none;">Home</a>
+        
+        </li>
+        <li><a href="bedroom.html" style="color:#ccc; text-decoration:none;">Bedroom</a></li>
+        <li><a href="living-room.html" style="color:#ccc; text-decoration:none;">Living Room</a></li>
+        <li><a href="cart.html" style="color:#ccc; text-decoration:none;">Cart</a></li>
+        <li><a href="checkout.html" style="color:#ccc; text-decoration:none;">Checkout</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div style="flex: 1 1 220px; min-width: 200px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Contact Us</h3>
+      <p style="font-size: 14px; color:#ccc; line-height: 1.5;">
+        📍 123 Furniture St., Cityville<br />
+        📞 +91 98765 43210<br />
+        ✉️ support@furniturestore.com
+      </p>
+    </div>
+
+    <!-- Social Media -->
+    <div style="flex: 1 1 180px; min-width: 150px;">
+      <h3 style="color:#f4a261; margin-bottom:15px;">Follow Us</h3>
+      <div style="font-size: 20px; color:#ccc; display: flex; gap: 10px;">
+        <a href="https://www.facebook.com" style="color:#ccc; text-decoration:none;" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://x.com" style="color:#ccc; text-decoration:none;" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com" style="color:#ccc; text-decoration:none;" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.pinterest.com" style="color:#ccc; text-decoration:none;" aria-label="pinterest">
+          <i class="fa-brands fa-pinterest-p"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top: 30px; font-size: 14px; color:#ccc;">
+    &copy; 2025 Furniture Store. All rights reserved.
+  </div>
+</footer>
+
+
+    <script>
+        // Auto-fill category from URL
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("category")) {
+            document.getElementById("category").value = params.get("category");
+        }
+
+        const sampleData = [
+            { name: "Classic Chair", price: 120, type: "chair", material: "wood", img: "images/chair.jpg" },
+            { name: "Luxury Sofa", price: 350, type: "sofa", material: "fabric", img: "images/sofa.jpg" },
+            { name: "Modern Table", price: 220, type: "table", material: "wood", img: "images/table.jpg" },
+            { name: "King Size Bed", price: 550, type: "bed", material: "wood", img: "images/bed.jpg" }
+        ];
+
+        function applyFilters() {
+            const cat = document.getElementById("category").value;
+            const min = parseInt(document.getElementById("min").value) || 0;
+            const max = parseInt(document.getElementById("max").value) || 99999;
+            const material = document.getElementById("material").value;
+
+            const results = sampleData.filter(item => {
+                return (cat === "" || item.type === cat) &&
+                       item.price >= min &&
+                       item.price <= max &&
+                       (material === "" || item.material === material);
+            });
+
+            displayResults(results);
+        }
+
+        function displayResults(items) {
+            const box = document.getElementById("results");
+            box.innerHTML = "";
+
+            if (items.length === 0) {
+                box.innerHTML = "<p>No items found.</p>";
+                return;
+            }
+
+            items.forEach(item => {
+                box.innerHTML += `
+                <div class="result-card">
+                    <img src="${item.img}">
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p>₹${item.price}</p>
+                    </div>
+                </div>`;
+            });
+        }
+    </script>
+
+</body>
+</html>
